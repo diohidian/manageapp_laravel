@@ -1,34 +1,20 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
-
-// Route::get('/', function () {
-//     return view('beranda');
-// });
-
-//route beranda
-Route::get('/', [App\Http\Controllers\ProdukController::class, 'getProduk']);
-
-//route tambah produk
-Route::get('/produk/tambah', [App\Http\Controllers\ProdukController::class, 'getTambahProduk']);
-Route::post('/tambah', [App\Http\Controllers\ProdukController::class, 'tambahProduk']);
-
-//route detail produk 
-Route::get('/produk/{id}', [App\Http\Controllers\ProdukController::class, 'getDetailProduk']);
-
-//route edit produk
-Route::get('/produk/{id}/edit', [App\Http\Controllers\ProdukController::class, 'getEditFunction']);
-Route::put('/produk/{id}/edit', [App\Http\Controllers\ProdukController::class, 'editProduk']);
-
-//route delete produk
-Route::delete('/produk/{id}/delete', [App\Http\Controllers\ProdukController::class, 'deleteProduk']);
-
-Route::get('/example', function () {
-    return view('views.layout.master');
+Route::get('/', function () {
+    return view('welcome');
 });
 
-Route::resource('kategori', App\Http\Controllers\KategoriController::class);
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
